@@ -218,3 +218,53 @@ for row in range(2):
                 st.session_state.current_app = app_num
                 st.session_state.metrics[app_num]['visits'] += 1
                 st.rerun()
+                with col_metrics:
+st.markdown('<div class="metrics-panel">', unsafe_allow_html=True)
+st.markdown('<h2 class="metric-title">📊 METRICAS</h2>', unsafe_allow_html=True)
+with col_metrics:
+st.markdown('<div class="metrics-panel">', unsafe_allow_html=True)
+st.markdown('<h2 class="metric-title">📊 METRICAS</h2>', unsafe_allow_html=True)
+st.markdown("---")
+st.markdown(f"### 🎮 {st.session_state.metrics[st.session_state.current_app]['name']}")
+current_app = st.session_state.current_app
+try:
+if current_app == '01':
+from apps.math_quest import render_app
+render_app()
+elif current_app == '02':
+from apps.puzzle_numerico import render_app
+render_app()
+elif current_app == '03':
+from apps.tutor_ia import render_app
+render_app()
+elif current_app == '04':
+from apps.quiz_challenge import render_app
+render_app()
+elif current_app == '05':
+from apps.visualizador_3d import render_app
+render_app()
+elif current_app == '06':
+from apps.code_playground import render_app
+render_app()
+elif current_app == '07':
+from apps.physics_lab import render_app
+render_app()
+elif current_app == '08':
+from apps.geo_explorer import render_app
+render_app()
+elif current_app == '09':
+from apps.bio_simulator import render_app
+render_app()
+elif current_app == '10':
+from apps.astro_quest import render_app
+render_app()
+except ImportError as e:
+st.warning(f"⚠️ Aplicacion en construccion")
+st.info(f"Error: {e}")
+st.markdown("""
+<div class="footer">
+🎓 PLATAFORMA EDUCATIVA IA | MEDELLIN, COLOMBIA | 2026
+</div>
+""", unsafe_allow_html=True)
+</content>
+</write_to_file>
