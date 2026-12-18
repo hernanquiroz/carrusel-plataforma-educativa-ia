@@ -1,0 +1,17 @@
+<write_to_file>
+<path>.streamlit/config.toml</path>
+<content>[server]
+headless = true
+port = 8501
+address = "0.0.0.0"
+
+[theme]
+primaryColor = "#00ffff"
+backgroundColor = "#0a0e27"
+secondaryBackgroundColor = "#1a1f3a"
+textColor = "#ffffff"
+font = "sans serif"
+[browser]
+gatherUsageStats = false
+</content>
+</write_to_file>
