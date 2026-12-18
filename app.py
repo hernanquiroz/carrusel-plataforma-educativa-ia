@@ -197,3 +197,24 @@ Layout
 col_carrusel, col_metrics = st.columns([2, 1])
 with col_carrusel:
 st.markdown("### 🎯 Selecciona una Aplicacion")
+for row in range(2):
+    cols = st.columns(5)
+    for col_idx in range(5):
+        app_num = f"{row * 5 + col_idx + 1:02d}"
+        app_data = st.session_state.metrics[app_num]
+        
+        with cols[col_idx]:
+            is_active = st.session_state.current_app == app_num
+            card_class = "app-card active" if is_active else "app-card"
+            
+            st.markdown(f"""
+            <div class="{card_class}">
+                <div class="app-number">{app_num}</div>
+                <div class="app-name">{app_data['name']}</div>
+            </div>
+            """, unsafe_allow_html=True)
+            
+            if st.button(f"Abrir {app_num}", key=f"btn_{app_num}"):
+                st.session_state.current_app = app_num
+                st.session_state.metrics[app_num]['visits'] += 1
+                st.rerun()
